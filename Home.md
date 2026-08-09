@@ -2,4 +2,4 @@
 
 Here you can learn how to implement APIs and configure the behaviors.
 
-* Start from the [APIs](api.md) documentation.
+* Start from the [[api]] documentation.

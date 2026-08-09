@@ -1,6 +1,6 @@
 # APIs
 
-Also see [Notes](note.md) for better understanding.
+Also see [[note]] for better understanding.
 
 ## Functions
 
