@@ -1,4 +1,4 @@
-# Welcome to the sbox wiki!
+# Welcome to the Custom Collision Box wiki!
 
 Here you can learn how to implement APIs and configure the behaviors.
 
