@@ -4,8 +4,8 @@
 
 | Term | Explanation |
 | --- | --- |
-| Root (Entity) | The marker that links to unit roots and interactions |
-| Unit Root | The text display that is shulker box's vehicle |
+| Root/Root Entity | The marker that links to unit roots and interactions |
+| Unit Root | The text display that is a shulker box's vehicle |
 
 ## Data
 

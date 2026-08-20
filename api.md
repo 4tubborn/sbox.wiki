@@ -12,6 +12,8 @@ These APIs are functions tags. Call them directly as needed.
 
 Creates a box using storage data.
 
+> Note: A link will be created if Bookshelf Link Module installed. Unit boxes and interactions are children.
+
 #### Inputs
 
 **Storage `sbox:in.create`:**
@@ -21,7 +23,7 @@ Creates a box using storage data.
   "shape": [[min_x, min_y, min_z, max_x, max_y, max_z]],
   "offset": { "x": 0, "y": 0, "z": 0 },
   "type": "collision",
-  "root": true
+  "root": <bool>
 }
 ```
 
@@ -49,6 +51,12 @@ Creates a box directly inline via a macro argument.
 
 Accepts the same fields as `#sbox:create` (shape, offset, type, root).
 
+***Example***:
+
+```mcfunction
+function #sbox:create_inline {with:{shape:[[-0.3, 0.0, -0.3, 0.3, 1.8, 0.3]]}}
+```
+
 ---
 
 > Note: The following function tags require Bookshelf Link Module to work.
@@ -70,6 +78,8 @@ Removes a box.
 ### `#sbox:update_shape`
 
 Updates the shape or the type of the box using storage data.
+
+> Note: The function tag also calls `#sbox:init/boxes`.
 
 #### Inputs
 
@@ -121,23 +131,23 @@ These APIs are function tags. Add your functions into these tags.
 
 ---
 
-> Note: This function tag requires Bookshelf Link Module to work.
-
 ### `#sbox:init/root`
 
-Triggered when creating the box or updating the box. Used for initializing the root, before calling function tag `#sbox:init/boxes`.
+Triggered when creating the box or updating the box. Used for initializing the root, before calling function tag [[#sbox:init/boxes]].
 
 **Execution Context:**
 
 | Context | Value |
 | --- | --- |
 | Executor | The root entity (`root`: `true`) or the same as #sbox:create (`root`: `false`) |
-| Dimension | The same as #sbox:create |
+| Dimension | The same as [[#sbox:create]] |
 | Position | The same as #sbox:create |
 | Rotation | The same as #sbox:create |
 | Anchor | The same as #sbox:create |
 
 ---
+
+> Note: This function tag requires Bookshelf Link Module to work.
 
 ### `#sbox:init/boxes`
 
@@ -148,7 +158,7 @@ Triggered when creating the box or updating the box. Used for initializing the u
 | Context | Value |
 | --- | --- |
 | Executor | The unit roots and interactions |
-| Dimension | The same as #sbox:create |
+| Dimension | The same as [[#sbox:create]] |
 | Position | The same as #sbox:create |
 | Rotation | The same as #sbox:create |
 | Anchor | The same as #sbox:create |
@@ -157,13 +167,13 @@ Triggered when creating the box or updating the box. Used for initializing the u
 
 ### `#sbox:event/on_create`
 
-Triggered before initializing the root, unit roots and interactions(before calling #sbox:init/root and #sbox:init/boxes).
+Triggered before initializing the root, unit roots and interactions (before calling the function tags [[#sbox:init/root]] and [[#sbox:init/boxes]]).
 
 **Execution Context:**
 
 | Context | Value |
 | --- | --- |
-| Executor | The same as #sbox:create |
+| Executor | The same as [[#sbox:create]] |
 | Dimension | The same as #sbox:create |
 | Position | The same as #sbox:create |
 | Rotation | The same as #sbox:create |
@@ -180,7 +190,7 @@ Triggered before killing the box.
 | Context | Value |
 | --- | --- |
 | Executor | The root entity |
-| Dimension | The same as #sbox:remove |
+| Dimension | The same as [[#sbox:remove]] |
 | Position | The same as #sbox:remove |
 | Rotation | The same as #sbox:remove |
 | Anchor | The same as #sbox:remove |
