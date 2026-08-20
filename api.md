@@ -59,7 +59,8 @@ function #sbox:create_inline {with:{shape:[[-0.3, 0.0, -0.3, 0.3, 1.8, 0.3]]}}
 
 ---
 
-> Note: The following function tags require Bookshelf Link Module to work.
+> [!Caution]
+> The following function tags require Bookshelf Link Module to work.
 
 ---
 
