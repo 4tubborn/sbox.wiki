@@ -243,4 +243,8 @@ Check whether the entity is an interaction.
 
 ### `sbox:unit_root`
 
-Check whether the entity is a unit root.
+Check whether the entity is a unit root (text display).
+
+### `sbox:unit_box`
+
+Check whether the entity is a unit box (shulker).
