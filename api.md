@@ -18,7 +18,7 @@ Creates a box using storage data.
 
 #### Inputs
 
-**Storage `sbox:in.create`:**
+**Storage `sbox:in create`:**
 
 ```json
 {
@@ -86,7 +86,7 @@ Updates the shape or the type of the box using storage data.
 
 #### Inputs
 
-**Storage `sbox:in.update`:**
+**Storage `sbox:in update`:**
 
 Example:
 
