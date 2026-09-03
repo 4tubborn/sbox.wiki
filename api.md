@@ -126,6 +126,26 @@ Accepts the same fields as `#sbox:update_shape` (shape, offset, type, mode).
 
 ---
 
+## Debug Functions
+
+These APIs are only designed for debugging.
+
+---
+
+## `debug/kill`
+
+Kill all boxes through `kill` command.
+
+---
+
+> This function requires Bookshelf Link Module to work.
+
+## `debug/remove_all`
+
+Remove all boxes.
+
+---
+
 ## Function Tags
 
 These APIs are function tags. Add your functions into these tags.
