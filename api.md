@@ -12,7 +12,9 @@ These APIs are functions tags. Call them directly as needed.
 
 Creates a box using storage data.
 
-> Note: A link will be created if Bookshelf Link Module installed. Unit boxes and interactions are children.
+> Note:<br>
+> A link will be created if Bookshelf Link Module installed. Unit boxes and interactions are children.<br>
+> The absolute maximal extent is 32, the absolute minimal extent is 0.01.
 
 #### Inputs
 
