@@ -134,7 +134,7 @@ These APIs are only designed for debugging.
 
 ---
 
-## `debug/kill`
+### `debug/kill`
 
 Kill all boxes through `kill` command.
 
@@ -142,7 +142,7 @@ Kill all boxes through `kill` command.
 
 > This function requires Bookshelf Link Module to work.
 
-## `debug/remove_all`
+### `debug/remove_all`
 
 Remove all boxes.
 
