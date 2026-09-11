@@ -35,7 +35,7 @@ The list of cube coordinates (matches the format of the Bookshelf Hitbox Module)
 
 * `offset`: `{x:<double>,y:<double>,z:<double>}` (Default: {x:0, y:0, z:0}) The positional offset of the box.
 
-* `type`: `"collision"`|`"interaction"`|`"both"` (Default: `"collision"`)
+* `type`: `"collision"`|`"interaction"`|`"both"` (Default: `"both"`)
   * *collision* creates a solid collision box.
   * *interaction* creates an interaction box.
   * *both* creates both collision and interaction boxes.
@@ -118,7 +118,7 @@ The list of cube coordinates (matches the format of the Bookshelf Hitbox Module)
 * `mode`: `"keep"`|`"replace"` (Default: `"keep"`)
 Has lower priority than `type`.
   * `keep`: Keep original type.
-  * `replace`: Replace the original type. (If set to `replace`, the default type will revert to `"collision"`).
+  * `replace`: Replace the original type. (If set to `replace`, the default type will revert to `"both"`).
 
 ---
 
