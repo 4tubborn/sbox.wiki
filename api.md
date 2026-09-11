@@ -25,6 +25,7 @@ Creates a box using storage data.
   "shape": [[min_x, min_y, min_z, max_x, max_y, max_z]],
   "offset": { "x": 0, "y": 0, "z": 0 },
   "type": "collision",
+  "pixel": <bool>,
   "root": <bool>
 }
 ```
@@ -38,6 +39,8 @@ The list of cube coordinates (matches the format of the Bookshelf Hitbox Module)
   * *collision* creates a solid collision box.
   * *interaction* creates an interaction box.
   * *both* creates both collision and interaction boxes.
+
+* `pixel`: `<bool>` (Default: `false`) Whether to use pixel as unit instead of percentage of blocks.
 
 * `root`: `<bool>` (Default: `true`) Whether to spawn a new root entity for the box.
 
@@ -94,6 +97,7 @@ Example:
 {
   "shape": [[min_x, min_y, min_z, max_x, max_y, max_z]],
   "offset": { "x": 0, "y": 0, "z": 0 },
+  "pixel": <bool>,
   "type": "collision",
   "mode": "keep"
 }
@@ -103,6 +107,8 @@ Example:
 The list of cube coordinates (matches the format of the Bookshelf Hitbox Module).
 
 * `offset`: `{x:<double>,y:<double>,z:<double>}` (Default: {x:0, y:0, z:0}) The positional offset of the box.
+
+* `pixel`: `<bool>` (Default: `false`) Whether to use pixel as unit instead of percentage of blocks.
 
 * `type`: `"collision"`|`"interaction"`|`"both"` (Default: the same type of the original box)
   * *collision* creates a solid collision box.
