@@ -42,13 +42,13 @@ The list of cube coordinates (matches the format of the Bookshelf Hitbox Module)
   * *interaction* creates an interaction box.
   * *both* creates both collision and interaction boxes.
 
-* `root`: `<bool>` (Default: `true`) Whether to spawn a new root entity for the box.
+* `root`: `<bool>` (Default: `true`) Whether to spawn a new root entity for the box. If false, the executor will be the root.
 
-* `hollow`: `<bool>` (Default: `true`) Whether to skip to summon internal shulkers.
+* `hollow`: `<bool>` (Default: `true`) Whether to skip spawning inner shulkers.
 
-* `max_step`: `<bool>` (0.0625<=max_step<=3.0) The maximum scale of shulkers.
+* `max_step`: `<float>` (Default: `3.0` blocks, range: `0.0625`–`3.0` blocks) The maximum extent of each shulker collision unit.
 
-* `pixel`: `<bool>` (Default: `false`) Whether to use pixel as unit instead of percentage of blocks.
+* `pixel`: `<bool>` (Default: `false`) Whether to use pixel as unit instead of percentage of blocks, influencing `shape` `offset` `max_step`.
 
 **Scoreboard Tags:**
 
@@ -64,7 +64,7 @@ Creates a box directly inline via a macro argument.
 
 **Macro Arguments (with) :**
 
-Accepts the same fields as [[#sbox:create]] (shape, offset, type, root).
+Accepts the same fields as [[#sbox:create]].
 
 ***Example***:
 
@@ -83,7 +83,7 @@ function #sbox:create_inline {with:{shape:[[-0.3, 0.0, -0.3, 0.3, 1.8, 0.3]]}}
 
 Removes a box.
 
-> Note: This function tag only removes unit roots, unit boxs and interactions, while other entities linked to the root entity as its children will be kept and linked.
+> Note: This function tag only removes unit roots, unit boxes and interactions, while other entities linked to the root entity as its children will be kept and linked.
 
 #### Inputs
 
@@ -126,9 +126,10 @@ function #sbox:remove_inline {with:{keep_root:true}}
 Updates the shape or the type of the box using storage data.
 
 > Note:<br>
-> The children of the root other than unit roots, unit boxes and interactions will be kept and linked.<br>
-> The function tag also calls `#sbox:init/boxes` and `#sbox:init/root`.<br>
-> The flag `create.update` in the storage `sbox:re` will set to `true` when triggering those function tags.
+> Only lib-managed shape entities (unit roots, unit boxes, and interactions) are rebuilt.
+> Other entities linked as children of the root are preserved.<br>
+> The function tags `#sbox:init/boxes` and `#sbox:init/root` are triggered again during an update.<br>
+> The flag `create.update` in the storage `sbox:re` is set to `true` when triggering those function tags.
 
 #### Inputs
 
@@ -140,9 +141,11 @@ Example:
 {
   "shape": [[min_x, min_y, min_z, max_x, max_y, max_z]],
   "offset": { "x": 0, "y": 0, "z": 0 },
-  "pixel": <bool>,
   "type": "collision",
-  "mode": "keep"
+  "mode": "keep",
+  "hollow": true,
+  "max_step": <float>,
+  "pixel": false
 }
 ```
 
@@ -150,8 +153,6 @@ Example:
 The list of cube coordinates (matches the format of the Bookshelf Hitbox Module).
 
 * `offset`: `{x:<double>,y:<double>,z:<double>}` (Default: {x:0, y:0, z:0}) The positional offset of the box.
-
-* `pixel`: `<bool>` (Default: `false`) Whether to use pixel as unit instead of percentage of blocks.
 
 * `type`: `"collision"`|`"interaction"`|`"both"` (Default: the same type of the original box)
   * *collision* creates a solid collision box.
@@ -163,6 +164,12 @@ Has lower priority than `type`.
   * `keep`: Keep original type.
   * `replace`: Replace the original type. (If set to `replace`, the default type will revert to `"collision"`).
 
+* `hollow`: `<bool>` (Default: `true`) Whether to skip spawning inner shulkers.
+
+* `max_step`: `<float>` (Default: `3.0` blocks, range: `0.0625`–`3.0` blocks) The maximum extent of each shulker collision unit.
+
+* `pixel`: `<bool>` (Default: `false`) Whether to use pixel as unit instead of percentage of blocks, influencing `shape` `offset` `max_step`.
+
 ---
 
 ### `#sbox:update_shape_inline {with:{}}`
@@ -173,7 +180,7 @@ Updates a box directly inline via a macro argument.
 
 **Macro Arguments (with) :**
 
-Accepts the same fields as `#sbox:update_shape` (shape, offset, type, mode).
+Accepts the same fields as `#sbox:update_shape`.
 
 ---
 
@@ -271,17 +278,17 @@ Triggered before killing the box.
 
 ### `#sbox:event/on_update`
 
-Triggered before update the box and remove unit roots, unit boxes and interactions.
+Triggered before updating the box and removing unit roots, unit boxes and interactions.
 
 **Execution Context:**
 
 | Context | Value |
 | --- | --- |
 | Executor | The root entity |
-| Dimension | The same as [[#sbox:update]] |
-| Position | The same as #sbox:update |
-| Rotation | The same as #sbox:update |
-| Anchor | The same as #sbox:update |
+| Dimension | The same as [[#sbox:update_shape]] |
+| Position | The same as #sbox:update_shape |
+| Rotation | The same as #sbox:update_shape |
+| Anchor | The same as #sbox:update_shape |
 
 ---
 
