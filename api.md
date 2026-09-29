@@ -6,6 +6,8 @@ Also see [[note]] for better understanding.
 
 These APIs are functions tags. Call them directly as needed.
 
+Input storage is consumed by the API call and should not be relied on after the function returns.
+
 ---
 
 ### `#sbox:create`
