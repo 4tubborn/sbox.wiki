@@ -4,30 +4,24 @@
 
 | Term | Explanation |
 | --- | --- |
-| Root/Root Entity | The marker that links to unit roots and interactions |
-| Unit Root | The text display that is one shulker box's vehicle |
-| Unit Box | The shulker riding one unit root |
+| Root/Root Entity | The marker that links to unit roots and interactions together |
+| Unit Root | The text display that serves as the vehicle for a single unit box |
+| Unit Box | The shulker that rides a unit root |
 
 ## Data
 
 ### Scoreboard Tags
 
-* Root Entity:
+All entities have the `sbox.entity` tag.
 
-`sbox.root`
+* Root Entity: `sbox.root`
 
-* Unit Root (Text Display):
+* Unit Root (Text Display): `sbox.unit_root`
 
-`sbox.unit_root`
+* Unit Box (Shulker): `sbox.unit_box`
 
-* Unit Box (Shulker):
-
-`sbox.unit_box`
-
-* Interaction:
-
-`sbox.interaction`
+* Interaction: `sbox.interaction`
 
 ## Examples
 
-Check examples under namespace `sbox-example`.
+See examples under namespace `sbox-example`.
